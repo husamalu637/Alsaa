@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة توقيت العرض</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 90%;
+            max-width: 800px;
+        }
+        .clock-card {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #0f3460;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+        .city-name {
+            font-size: 1.6rem;
+            color: #e94560;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .time {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+        .date {
+            font-size: 1.2rem;
+            color: #95a5a6;
+        }
+        .status {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #4db8ff;
+            background: rgba(77, 184, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="clock-card">
+        <div class="city-name">الولايات المتحدة (نيويورك)</div>
+        <div id="us-time" class="time">--:--:--</div>
+        <div id="us-date" class="date">--</div>
+        <div class="status">مكان بث مسلسل From</div>
+    </div>
+
+    <div class="clock-card">
+        <div class="city-name">توقيتك المحلي (تركيا/مكة)</div>
+        <div id="local-time" class="time">--:--:--</div>
+        <div id="local-date" class="date">--</div>
+        <div class="status">الوقت الحالي عندك</div>
+    </div>
+</div>
+
+<script>
+    function updateClocks() {
+        const optionsTime = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+        const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+
+        // توقيت أمريكا الشرقية (نيويورك)
+        const usTime = new Date().toLocaleString("en-US", { timeZone: "America/New_York", ...optionsTime });
+        const usDate = new Date().toLocaleString("ar-EG", { timeZone: "America/New_York", ...optionsDate });
+        document.getElementById('us-time').textContent = usTime;
+        document.getElementById('us-date').textContent = usDate;
+
+        // التوقيت المحلي (إسطنبول/مكة)
+        const localTime = new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul", ...optionsTime });
+        const localDate = new Date().toLocaleString("ar-EG", { timeZone: "Europe/Istanbul", ...optionsDate });
+        document.getElementById('local-time').textContent = localTime;
+        document.getElementById('local-date').textContent = localDate;
+    }
+
+    // تحديث كل ثانية
+    setInterval(updateClocks, 1000);
+    updateClocks();
+</script>
+
+</body>
+</html>
